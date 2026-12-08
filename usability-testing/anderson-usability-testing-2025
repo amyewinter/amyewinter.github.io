@@ -1,1 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="../site-style.css" rel="stylesheet" type="text/css">
+ <style>
+		main {
+			max-width: 800px;
+			margin: 0 auto;
+			font-size: 90%;
+		}
 
+		h1, h2, h3 {
+			border-bottom: solid 1px;
+		}
+
+		h2, p {
+			margin-bottom: 20px;
+		}
+
+		a {
+			text-decoration: none;
+			color: #33658a;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		figure img {
+			padding-bottom: 10px;
+			width: 80%;
+		}
+	 
+	 figcaption {
+		 font-style: italic;
+	 }
+
+	 ul li {
+		 padding-bottom: 5px;
+	 }
+
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+                        <h1>Amy Winter</h1>
+                    
+        </header>
+        <h2>Usability Testing Report - Anderson School of Management Website</h2>
+        <p>By <a href="mailto:awinterwebdeveloper@gmail.com" target="_blank">Amy E. Winter, MPA</a> - June 2025</p>
+<h3>Table of Contents</h3>
+		<ul>
+			<li><a href="#summary">Executive Summary</a></li>
+			<li><a href="#url">Website URL</a></li>
+			<li><a href="#method">Method</a></li>
+    <li><a href="#quant">Quantitative Usability Metrics</li>
+<li><a href="#qual">Qualitative Measures</li>
+			<li><a href="#data">Data Compilation and Analysis</a></li>
+			<li><a href="#results">Findings</a></li>
+			<li><a href="#recs">Site Recommendations</a></li>
+<li><a href="#improve">Study Improvement</a>
+			<li><a href="#ai">AI Statement</a></li>
+			<li><a href="#refs">References</a></li>
+<li><a href="#append">Appendices</a></li>
+		</ul>
+        <h3 id="summary">Executive Summary</h3>
+        <p>An exploratory usability study of the Anderson School of Management website under development was conducted in June 2025 by Amy Winter, Web Site Administrator. A strategic goal of the Anderson School is to increase graduate enrollment; therefore, the study was designed to determine whether participants could easily find information relevant to prospective graduate students on the website. Study participants were recruited from Anderson staff.</p>
+        <p>During the test sessions, participants were given two tasks. All were asked to "think out loud" to help clarify the motivations for their actions during the test. After the test, participants responded to additional questions designed to elicit their opinions about the site. Overall, the participants used the multiple paths provided to find the requested information and responded positively to the design and information architecture.</p>
+        <p>An overview of the results from the study follows, with recommended changes for areas of the site where participants encountered difficulty. Additional testing is recommended to address methodology problems, survey a larger and more diverse group of participants, and determine the effect of site changes made in response to the findings of this study.</p>
+
+		<h3 id="url">Website URL</h3>
+		<p>The new site launched on July 1, 2025, and the public URL is <a href="https://business.unm.edu/">business.unm.edu</a>.
+</p>
+        <h3 id="method">Method</h3>
+<h4>Type of test</h4>
+<p>This is an exploratory usability study employing a simplified version of the within-subjects method (Spool et al, 2008). In keeping with the Rapid Iterative Testing and Evaluation (RITE) model, (Barnum, 2011), problems were corrected between test sessions if possible.</p>
+<h4>Purpose of test</h4>
+<p><ul>
+<li>Determine the difficulty of finding information related to Anderson's degree programs, the application process, and the cost of obtaining a graduate degree</li>
+<li>Identify potential improvements to the discoverability of this information</li>
+<li>Identify general recommendations for improving the user experience of the site</li>
+</ul>
+</p>
+<h4>Location and equipment</h4>
+<p>Four tests were conducted in person in Room 4040 of the McKinnon Center for Management on UNM's campus. One test was conducted in person in my home office in Albuquerque. One test was conducted online via Zoom. Microsoft Clarity, installed on the site, created screen recordings for the sessions.</p>
+		        <h4>Device</h4>
+        <p>Participants used the device of their choice to conduct the test, to allow for the discovery of device-specific differences or problems with site performance.</p>
+<table>
+<thead><tr><th>Device</th><th>Number of Participants</th></tr></thead>
+<tbody><tr><td>Android tablet</td><td>1</td></tr>
+<tr><td>Windows laptop</td><td>2</td></tr>
+<tr><td>Windows desktop</td><td>3</td></tr>
+</tbody>
+</table>
+		        <h4>Browser</h4>
+        <p>Participants selected the web browser for the test, to allow for the discovery of browser-specific differences or problems with site performance.</p>
+
+<table>
+<thead><tr><th>Browser</th><th>Number of Participants</th></tr></thead>
+<tbody><tr><td>Microsoft Edge</td><td>1</td></tr>
+<tr><td>Google Chrome</td><td>5</td></tr>
+</tbody>
+</table>
+<h4>Participant recruitment and characteristics</h4>
+<p>In total, six individuals participated in the study. Volunteers were initially solicited according to the following criteria:</p>
+<ul><li>Familiarity and/or contact with the student population of the Anderson School.</li>
+<li>Similar age to the target audience (20s and 30s).</li>
+<li>Experience with or interest in higher education.</li>
+</ul>
+<p>In addition to four volunteers, two older participants and one participant with cognitive and mobility impairments were invited to participate.
+<table><caption>Age</caption>
+<tbody><tr><td>20s</td><td>2</td></tr>
+<tr><td>30s</td><td>2</td></tr>
+<tr><td>50s</td><td>1</td></tr>
+<tr><td>70s</td><td>1</td></tr>
+</tbody></table>
+<table><caption>Anderson Affiliation*</caption>
+<tbody><tr><td>Student or former student</td><td>2</td></tr>
+<tr><td>Staff</td><td>4</td></tr>
+<tr><td>None</td><td>2</td></tr>
+</tbody></table>
+<p style="font-size: 80%">*Some participants had more than one affiliation.</p>
+<table><caption>Highest education level</caption>
+<tbody><tr><td>High school diploma</td><td>3</td></tr>
+<tr><td>Bachelor's degree</td><td>3</td></tr>
+</tbody></table>
+           
+        <h4>Test scenario</h4>
+        <p>"You are thinking about the advantages of continuing your education, but you're concerned about the cost and complexity of applying."</p>
+<h4>Tasks</h4>
+		<h4>Test length</h4>
+		<p>The length of test sessions, including debrief, comments and discussion, ranged from 22 minutes to 38 minutes.</p>
+<!-- START HERE-->
+		<h4>Test moderator role</h4>
+		<p>To help counteract the potential moderator bias identified by Marsh (2022) and Spool et al (2008), the following guidelines were observed: </p>
+		<ul>
+			<li>Create a rapport with participants by greeting them warmly, making sure they are comfortable, and emphasizing aspects of the script intended to put them at ease (“we are testing the site, not you,” “you cannot make a mistake” etc.)</li>
+			<li>Organize test materials and equipment before the session whenever possible</li>
+			<li>Record test sessions using Zoom </li>
+			<li>Listen well without reacting to participant comments</li>
+			<li>Refrain from commenting on participant actions except for task reminders; use neutral responses when needed (“OK,” “I understand”)</li>
+			<li>When participants ask specific questions, ask them what they would do if they were doing this by themselves, before answering their question</li>
+			<li>Exercise patience; allow participants to take the time they need to work through problems, complete tasks and respond to questions</li>
+			<li>Provide nonspecific encouragement (“OK, please try that again”) should participants become frustrated or misunderstand aspects of the task or the site</li>
+			<li>Be flexible when deviation from the test plan is necessary, or when it becomes obvious a participant cannot complete the task</li>
+		</ul>
+
+        <h3 id="parts">Participant characteristics</h3>
+         <p>In total, 3 individuals participated in the study.</p>
+	
+        <h4>Age</h4>
+       <table class="simple-pretty">
+           <tr><td>20s</td><td>1</td></tr>
+           <tr><td>30s</td><td>1</td></tr>
+           <tr><td>70s</td><td>1</td></tr>
+       </table>
+	<hr/>
+        <h4>UNM Affiliation</h4>
+        <table class="simple-pretty">
+            <tr><td>Graduate student</td><td>2</td></tr>
+           <tr><td>None</td></td><td>1</td></tr>
+        </table> <hr/>
+  
+        <h3 id="qs">Research Questions</h3>
+		<p>Moderator observations and participant comments were recorded to address the following research questions.</p>
+		<ul>
+			<li>Who do participants identify as the target audience for the site?</li>
+			<li>What obstacles do participants encounter in locating the correct form?</li>
+			<li>What obstacles do participants identify in understanding how to properly complete the form?</li>
+			<li>What recommendations do participants have for improving the design, content, organization, function, and user journey of the pages and forms evaluated?</li>
+		</ul>
+<h4>Empathy Map</h4>
+		<p>To enhance the audience analysis, an empathy map was created following the first user test session.</p>
+		<h5>Positive findings</h5>
+		<p>The user thought that it was “handy” to have a central location where multiple tasks could, in theory, be completed. She also thought it was convenient to have the material available online so that students didn’t have to visit an office in person. She thought that online forms were better than paper because “if I make a mistake on the fillable form, I can just change it easily.”
+</p>
+		<h5>Problems and obstacles</h5>
+		<p>The user had a difficult time with many aspects of the site. She struggled to identify the purpose of forms based on their unintuitive names. She found the form instructions complicated, with too many steps, and requiring hardware or software resources she couldn’t access on a mobile device. She was frustrated by links that were too small to tap or did not work as expected. She found spots where she had to scroll horizontally or pinch to zoom on her mobile device. This resulted in a decrease in her confidence in her ability to navigate and use the site.</p>
+<h3>Findings</h3>
+
+		<h4>Participant difficulty rating</h4>
+		<p>Participants were asked to rate the difficulty of completing the task:</p>
+       <table class="simple-pretty">
+           <tr><td>Not difficult at all</td><td>0</td></tr>
+           <tr><td>Moderately difficult</td><td>0</td></tr>
+           <tr><td>Very difficult</td><td>3</td></tr>
+       </table>
+	<hr/>
+		<h4>Participant confidence rating</h4>
+		<p>Participants were asked to rate their confidence in completing the task, had they been attempting it in real life:</p>
+       <table class="simple-pretty">
+           <tr><td>Not at all confident</td><td>3</td></tr>
+           <tr><td>Moderately confident</td><td>0</td></tr>
+           <tr><td>Very confident</td><td>0</td></tr>
+       </table>
+	<hr/>
+		<h4>Moderator completion rating</h4>
+		<p>The task was rated successfully completed if, at any point during the test, with or without moderator assistance or a reminder of the task instructions, the participant:</p>
+		<ul>
+			<li>Located and viewed the Demographic Change Form online version.</li>
+			<li>Noticed that they need to also download and then upload the PDF version after combining it with required documentation and obtaining necessary signatures.</li>
+			<li>Could point out where they would upload the form if they needed to complete it later.</li>
+		</ul>
+		<p>Ratings:</p>
+       <table class="simple-pretty">
+           <tr><td>Complete</td><td>1</td></tr>
+           <tr><td>Incomplete</td><td>2</td></tr>
+       </table>
+		<hr/>
+
+		<h4>Participant Observations</h4>
+		<ul>
+			<li>The amount of content on the Student Forms page is overwhelming.
+				<ul>
+					<li>“There are so many forms and documents. It’s taking me a couple of minutes just to read what they are.”
+</li>
+					<li>“I thought that there was a lot of stuff there, and I didn’t really know what a lot of it meant.”
+</li>
+				</ul>
+			</li>
+			<li>Presentation and explanations are incomplete or inconsistent.
+			<ul>
+				<li>“I’m not entirely sure what this column “Online” means. It seems to only appear in some places and not in others.”
+</li>
+				<li>“I guess the first thing would be just figuring out what’s the difference between online and PDF.”
+</li>
+				<li>“I'm not seeing anything that I would expect, I guess something that would say like maybe student personal information.”
+</li>
+				<li>“There's instructions like pretty clear in red, obviously a link, for a lot of sections, and then not for some others.”
+</li>
+			</ul>
+			</li>
+			<li>
+				Some links do not work.
+				<ul>
+					<li>“One of the links didn’t work, so I couldn’t follow, and that was frustrating.”</li>
+					<li>“And then this page is not found. Wow. What is happening? Torture.”</li>
+				</ul>
+			</li>
+			<li>
+				Task completion requires additional resources.
+				<ul>
+					<li>“At this point I’d go, OK, it doesn’t look like I can do this on this tablet, so I need to go someplace else.”</li>
+					<li>“The fact that I have to go find a computer is one thing. The other is, it’s not really clear to me whether or not I can do it.”</li>
+					<li>“All the documents [combined] in one document…That might be a bit challenging if I don’t know how to put them all together.”</li>
+				</ul>
+			</li>
+			<li>Participants are not confident about completing the task.
+			<ul><li>“I think I would probably have to contact somebody…This is, like, out of my comfort zone, definitely.”
+			</li>
+				<li>“If I were who I am, doing this, I’m not sure that I could have completed that process.”
+				</li>
+			</ul></li>
+			<li>The user experience makes participants question the institution's reliability and intentions.
+			<ul>
+				<li>“Do I want to take the documents, the legal documents with me, or do I want to make online copies and put them in one file and trust the system to be safe?”</li>
+				<li>“I know [for] some people a name change can be a really big deal -- so to put all these steps in and try to pay attention and do the right thing and then have it not amount to anything. That's definitely disheartening. And it could feel like the university maybe doesn't care about knowing who I am and wanting to make sure that who I am is properly represented in my documentation.”</li>
+			</ul></li>
+		</ul>
+		
+		<h4>Moderator Observations</h4>
+		<ul>
+			<li>All participants successfully identified "UNM students" as the primary audience for the Student Forms page.</li>
+			<li>One participant could not identify the form that would allow her to change her name. One  participant selected the correct form after several minutes of reading through and considering the list of forms. One participant selected the correct form by clicking through to each form and evaluating it.</li>
+			<li>The language and tone on the pages and forms of the Registrar's Office is bureaucratic at best and oppositional at worst, contributing to increased anxiety in users and almost working against users instead of collaborating with them to complete required tasks. Language that is more welcoming, that acknowledges the user's desire to comply with university regulations, might create a friendlier, more engaging experience which could positively influence the user's opinion of the university as a whole.</li>
+			<li>The students using these forms, and/or their helpers, value education. They want to follow rules and solve problems, since they are trying to complete a required form to support the student's success (as opposed to ignoring the student's problem or giving up on trying to solve it). The forms process should support these users who are already attempting to comply with university regulations to the best of their ability.</li>
+		</ul>
+		<h3 id="recs">Recommendations</h3>
+		<p>Make the Student Forms page mobile responsive. These screenshots from my Samsung Galaxy show that important content is not currently visible and requires horizontal scrolling to view.</p>
+		<figure style="margin-bottom: 30px;">
+			<img src="/images/mobile-screenshots-2.png" alt="Screenshots showing nonresponsive Student Forms page" />
+		</figure>
+		<ul>
+			<li>Describe each form's purpose in simple, friendly, action-oriented language.</li>
+			<li>Don't use a table; create an accessible, responsive layout.</li>
+			<li>Move official form name into a title tag, where it will be visible on hover to stakeholders who need it.</li></ul>
+		<figure style="margin-top: 30px;">
+			<img src="/images/student-forms-page-redesign.jpg" alt="An image of a possible redesign of the Student Forms page" style="max-width: 50%;"/>
+			<figcaption>One possible redesign of the Student Forms page incorporating these recommendations.</figcaption>
+		</figure>
+		<ul>
+			<li>List forms by frequency of use.</li>
+			<li>Ensure all links work, and that they open in a new tab.</li>
+			<li>Include link to FastInfo instructions on forms to help declutter the main page.</li>
+			<li>Eliminate PDFs if possible:
+			<ul><li>They can present accessibility problems</li>
+				<li>PDF forms process cannot be completed using a mobile device</li>
+			</ul></li>
+			<li>Allow uploading of multiple documents instead of requiring users to combine them.</li>
+			<li>Allow attaching a photo of ID; this would be helpful to mobile users.</li>
+			<li>Assess whether the instructions on separate, intermediate screens are necessary. If so:
+			<ul>
+				<li>if instructions are standard for all forms, include them on the main forms page</li>
+				<li>if instructions differ based on the form, include them on the form</li>
+			</ul>
+			</li>
+			<li>Remove instructions that can be better presented in other ways. For example, instead of instructing users to wait after submitting a form, use a progress bar or spinner to indicate the submission is proceeding.</li>
+			<li>Instructions should show up at the step of the process where they apply. Users should not have to remember them after proceeding to a different screen.</li>
+			<li>Create a brief video demonstrating the form completion process.</li>
+		</ul>
+
+		<p><a href="https://amyewinter.github.io/usability-testing/forms-restyle.html" target="_blank">View the design comprehensive prototype</a></p>
+				<p><a href="https://github.com/amyewinter/amyewinter.github.io/blob/a9f10b6f33b2167200c02f28153fb8fced1389bf/usability-testing/forms-restyle.html" target="_blank">Page code for design comprehensive prototype</a></p>
+	<!--	<h4>Assessment Tools</h4>
+		Stanley (2025) provides the following general recommendations for web design for all generations of users:
+		<ul>
+			<li>Accessibility first</li>
+			<li>Mobile first</li>
+			<li>Clear content hierarchy</li>
+			<li>Fast, reliable performance</li>
+			<li>Multiple ways to access the same service</li>
+		</ul> -->
+
+		<h4>Possible institutional obstacles to implementing recommendations</h4>
+		<p>There are many internal reasons why these recommendations may be difficult or impossible to implement.</p>
+		<ul>
+			<li>Cost/dedication of staff time to redesign and reprogramming</li>
+			<li>Security and identity verification concerns. This is likely the reason for requiring copies of ID and other documents to accompany the form.</li>
+			<li>Problems handling and processing multiple documents. This is likely the reason why users are currently required to combine all documents into one.</li>
+			<li>Difficulty integrating with enterprise systems like Banner or SalesForce.</li>
+			<li>The needs of other stakeholders like student advisors, faculty, and Registrar's Office staff.</li>
+		</ul>
+		<p> However, implementing any changes that are possible will improve the user experience of the page and form process.</p>
+		   
+<h3 id="ai">AI Statement</h3>
+        <p>As far as I am aware, artificial intelligence resources were not used in the performance of testing sessions, analysis of data, or preparation of the test report, except for the unavoidable AI Overview presented at the top of Google search engine result pages. </p>
+<h3 id="refs">References</h3>
+        <ul>
+            <li>Krug, S. (2010). <em>Rocket Surgery Made Easy: The do-it-yourself-guide to finding and fixing usability problems</em>. New Riders.</li>
+			<li>Marsh, S. (2022). <em>User Research: Improve product and service design and enhance your UX research</em>. Kogan Page.</li>
+			<li>Nielsen, J. (2000, March 18). <em>Why You Only Need to Test with 5 Users.</em> NNGroup. <a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" target="_blank">https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/</a>
+			<li>Office of Institutional Analytics, University of New Mexico. (2025). UNM Fact Book. <a href="https://oia.unm.edu/facts-and-figures/index.html" target="_blank">https://oia.unm.edu/facts-and-figures/index.html</a></li>
+			<li>Schriver, K.A. (1997). <em>Dynamics in Document Design.</em> John Wiley and Sons.</li>
+            <li>Spool, J., Chisnell, D., Rubin, J. (2008). <em>Handbook of Usability Testing</em>. Wiley.</li>
+            <li>Stanley, C. (2025, August 11). <em>Designing a Municipal Website That Serves All Generations.</em> GovWeb. <a href="https://www.govweb.com/2025/08/designing-a-municipal-website-that-serves-all-generations/" target="_blank">https://www.govweb.com/2025/08/designing-a-municipal-website-that-serves-all-generations/</a></li>
+        </ul>
+
+		<h3>Watch the Video Overview</h3>
+		<p>&nbsp;</p>
+		<div class="video-container">
+		<iframe width="560" height="315" src="https://www.youtube.com/embed/nb7tHd8xx_c?si=cCCjFYOAGL-dOOPK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+	 <footer>&copy; 2026 Amy E. Winter&nbsp;&nbsp;|&nbsp;&nbsp;Albuquerque, NM&nbsp;&nbsp;|&nbsp;&nbsp;<a href="tel:+5055077528">505.507.7528</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="mailto:awinterwebdeveloper@gmail.com">Email</a>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.linkedin.com/in/amyewinter/" target="_blank">LinkedIn</a></footer>
+    </main>
+</body>
+
+</html>

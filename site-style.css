@@ -119,7 +119,7 @@ h1, h3 {
       li,
       figcaption {
         text-wrap: pretty;
-        max-width: 80ch;
+        max-wid: 80ch;
       }
 
       p,
@@ -162,7 +162,7 @@ details summary > * {
 
 		hr {
 			margin: 10px 0;
-			width: 100%;
+			wid: 100%;
 			height: 1px;
 			color: #33658a;
 			background-color: transparent;
@@ -172,7 +172,7 @@ details summary > * {
 			width: 100%;
 		}
 
-        /* Styles for a simple table with  header row, padding and highlighted alternate rows */
+        /* Styles for a simple table with header row, padding and highlighted alternate rows */
  .simple-pretty {
 	 width: fit-content;
 }
@@ -187,8 +187,12 @@ details summary > * {
 	 padding:10px;
 	 color:#63666a 
 	}
-		simple-pretty tr:nth-child(even) {
+		.simple-pretty tr:nth-child(even) {
 		 background-color: #f6f6f7; }
+
+.simple-pretty tr th {
+	text-align: left;
+}
 
 /* Responsive Video */
  .video-container {

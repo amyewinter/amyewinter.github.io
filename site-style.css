@@ -56,6 +56,10 @@
        margin: 2%;
       }
 
+#content {
+	max-width: 750px;
+}
+
       header {
         color: #33658a;        
       }
@@ -176,7 +180,7 @@ details summary > * {
  .simple-pretty {
 	 width: fit-content;
 }
- .simple-pretty th{
+ .simple-pretty th {
 	 background-color:#63666a;
 	 color: white;
 	 font-weight: bold;

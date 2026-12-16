@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bullet Hole Bingo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500&display=swap">
+<style>
+:root{--bg:#eef0f3;--panel:#fff;--ink:#1c2230;--mute:#5b6475;--line:#c9ced8;--accent:#1c2230;--on-accent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--panel:#1d222b;--ink:#eceff4;--mute:#a1a9b8;--line:#3a4252;--accent:#eceff4;--on-accent:#14171c}}
+:root[data-theme="dark"]{--bg:#14171c;--panel:#1d222b;--ink:#eceff4;--mute:#a1a9b8;--line:#3a4252;--accent:#eceff4;--on-accent:#14171c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Rubik,system-ui,sans-serif}
+header{max-width:1080px;margin:0 auto;padding:28px 20px 8px}
+h1{font:400 clamp(30px,6vw,52px)/1 "Bowlby One","Arial Black",system-ui,sans-serif;margin:0 0 8px;letter-spacing:.5px}
+header p{margin:0;color:var(--mute);max-width:60ch}
+.wrap{max-width:1080px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media (min-width:860px){.wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+#board{width:100%;max-width:680px;display:block;margin:0 auto}
+.status{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px;color:var(--mute);font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{resize:vertical;line-height:1.4}
+button{width:auto;cursor:pointer;background:var(--accent);color:var(--on-accent);border-color:var(--accent);padding:8px 16px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:8px}.sw i{flex:1}
+.hint{font-size:13px;color:var(--mute);margin:5px 0 0}
+.sec{cursor:pointer;outline:none}
+.sec:hover .face{filter:brightness(1.1)}
+.sec:focus-visible .face{stroke:var(--ink)}
+.sec.done{cursor:default}
+.sec.done .face{fill-opacity:.38}
+.sec.done .lab{opacity:.4}
+.lab{font-family:Rubik,system-ui,sans-serif;font-weight:500;pointer-events:none}
+.sp{transform-box:fill-box;transform-origin:center}
+.sp.new{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.wob{font-family:"Bowlby One","Arial Black",sans-serif;transform-box:fill-box;transform-origin:center;animation:wob .6s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){.sp.new,.wob{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Bullet Bingo</h1>
+<p>Click a section to shoot it. Each section can be marked once. Change the colors and phrases any time; your bullet holes stay put.</p>
+</header>
+<main class="wrap">
+<div>
+<svg id="board" viewBox="0 0 400 400" role="group" aria-label="Bingo target board"></svg>
+<div class="status"><span id="count" aria-live="polite"></span><button class="ghost" id="reset" type="button">Clear holes</button></div>
+</div>
+<aside class="panel">
+<div><label for="pal">Color scheme</label><select id="pal"></select><div class="sw" id="sw" aria-hidden="true"></div></div>
+<div><label for="ctr">Center space</label><input id="ctr" maxlength="24" value="FREE"></div>
+<div><label for="txt">Section phrases (one per line)</label><textarea id="txt" rows="14"></textarea>
+<p class="hint">Line 1 is the top of the outer ring and lines run clockwise, then move inward. Fourteen sections in all.</p></div>
+</aside>
+</main>
+<script>
+const PAL={
+'Ocean blues':'03045e 023e8a 0077b6 0096c7 00b4d8 48cae4 90e0ef ade8f4 caf0f8',
+'Sunset and sand':'003049 d62828 f77f00 fcbf49 eae2b7',
+'Midnight slate':'0d1321 1d2d44 3e5c76 748cab f0ebd8',
+'Pastel candy':'cdb4db ffc8dd ffafcc bde0fe a2d2ff',
+'Royal violets':'10002b 240046 3c096c 5a189a 7b2cbf 9d4edd c77dff e0aaff',
+'Forest to lagoon':'d9ed92 b5e48c 99d98c 76c893 52b69a 34a0a4 168aad 1a759f 1e6091 184e77',
+'Ember fire':'03071e 370617 6a040f 9d0208 d00000 dc2f02 e85d04 f48c06 faa307 ffba08',
+'Tropical pop':'ffbc42 d81159 8f2d56 218380 73d2de'};
+const DEFAULTS=["Says circle back","Camera is off","You’re on mute","Late joiner","Dog barks","Screen share fail","Talks over someone","Can you hear me?","Spills coffee","Echo feedback","Surprise cat","Wrong slide","Eats on camera","Ends early"];
+const RING=[[145,190,4,0],[100,145,4,45],[58,100,3,20],[24,58,3,60]];
+const NS='http://www.w3.org/2000/svg',N=15,STEP=4;
+const $=id=>document.getElementById(id);
+const svg=$('board'),sel=$('pal'),txt=$('txt'),ctr=$('ctr');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const pt=(r,a)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const lum=h=>{const c=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ink=h=>{const L=lum(h);return (L+.05)/.05>1.05/(L+.05)?'#111':'#fff'};
+function ramp(p,n){return Array.from({length:n},(_,i)=>{const t=i/(n-1)*(p.length-1),a=Math.floor(t),b=Math.min(a+1,p.length-1),f=t-a,A=hx('#'+p[a]),B=hx('#'+p[b]);return '#'+A.map((v,j)=>Math.round(v+(B[j]-v)*f).toString(16).padStart(2,'0')).join('')})}
+function sectorPath(r1,r2,a1,a2){const A=pt(r2,a1),B=pt(r2,a2),C=pt(r1,a2),D=pt(r1,a1);return `M${A}A${r2} ${r2} 0 0 1 ${B}L${C}A${r1} ${r1} 0 0 0 ${D}Z`}
+const secs=[];
+RING.forEach(([r1,r2,c,off],ri)=>{for(let i=0;i<c;i++){const a1=(off+i*360/c-90)*Math.PI/180,a2=(off+(i+1)*360/c-90)*Math.PI/180;secs.push({idx:secs.length,ri,r1,r2,a1,a2,am:(a1+a2)/2,rm:(r1+r2)/2,thk:r2-r1,arc:(r1+r2)/2*(a2-a1),d:sectorPath(r1,r2,a1,a2)})}});
+secs.push({idx:14,ri:4,center:true,rm:0,am:0,thk:24,arc:60,d:'M176 200a24 24 0 1 0 48 0a24 24 0 1 0 -48 0Z'});
+const clicked={};
+function makeSplat(s){const r=Math.random,rot=r()*6.283;
+const ring=(n,base,vr,spike,k0)=>Array.from({length:n},(_,i)=>{const a=rot+i/n*6.283+(r()-.5)*.25,k=i%3===k0?spike*(.8+r()*.4):base+(r()-.5)*vr;return [Math.cos(a)*k,Math.sin(a)*k]});
+return {plate:ring(16,2.1,.35,3.1,0),hole:ring(18,1,.12,1.3,1),marks:Array.from({length:9},()=>{const a=r()*6.283,d=1.3+r()*.9,b=r()*6.283,l=.2+r()*.5;return [Math.cos(a)*d,Math.sin(a)*d,Math.cos(b)*l,Math.sin(b)*l]})}}
+function render(newIdx){
+const pal=PAL[sel.value].split(' '),cols=ramp(pal,N);
+const ph=txt.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!ph.length)ph.push('Edit me');
+svg.innerHTML='';const defs=el('defs',{},svg);
+secs.forEach(s=>{const cp=el('clipPath',{id:'c'+s.idx},defs);el('path',{d:s.d},cp)});
+const lg=(id,a,b)=>{const g=el('linearGradient',{id,x1:0,y1:0,x2:1,y2:1},defs);[[0,a],[1,b]].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},g))};
+lg('metal','#d7dbe2','#8b929d');lg('holeg','#050506','#1d2026');
+const rg=el('radialGradient',{id:'shade'},defs);[[.55,.8],[1,0]].forEach(([o,a])=>el('stop',{offset:o,'stop-color':'#000','stop-opacity':a},rg));
+secs.forEach(s=>{
+const col=cols[(s.idx*STEP)%N],tc=ink(col),done=!!clicked[s.idx];
+const label=s.center?(ctr.value.trim()||'FREE'):ph[s.idx%ph.length];
+const g=el('g',{class:'sec'+(done?' done':''),role:'button','aria-label':label+(done?' (marked)':'')},svg);
+if(done)g.setAttribute('aria-disabled','true');else g.setAttribute('tabindex','0');
+const face=el('path',{class:'face',d:s.d,fill:col,'stroke-width':3,'stroke-linejoin':'round'},g);face.style.stroke='var(--bg)';
+if(s.center){const t=el('text',{class:'lab',x:200,y:204,'text-anchor':'middle',fill:tc,'font-size':label.length>8?8:11},g);t.textContent=label}
+else{const bot=Math.sin(s.am)>0,fs=Math.max(9,Math.min([14,13,12,11][s.ri],s.arc*.85/(label.length*.56))),rr=s.rm-fs*.35,pad=.06;
+const a=pt(rr,bot?s.a2-pad:s.a1+pad),b=pt(rr,bot?s.a1+pad:s.a2-pad);
+el('path',{id:'t'+s.idx,d:`M${a}A${rr} ${rr} 0 0 ${bot?0:1} ${b}`,fill:'none'},g);
+const t=el('text',{class:'lab',fill:tc,'font-size':fs},g),tp=el('textPath',{href:'#t'+s.idx,startOffset:'50%','text-anchor':'middle'},t);tp.textContent=label}
+if(done){const sp=clicked[s.idx],h=Math.min(s.thk*.2,s.arc*.11);
+const x=s.center?200:pt(s.rm,s.am)[0],y=s.center?200:pt(s.rm,s.am)[1];
+const P=a=>a.map(([u,v])=>(x+u*h).toFixed(1)+','+(y+v*h).toFixed(1)).join(' ');
+const cg=el('g',{'clip-path':`url(#c${s.idx})`,'pointer-events':'none'},g),p=el('g',{class:'sp'+(newIdx===s.idx?' new':'')},cg);
+el('polygon',{points:P(sp.plate),fill:'url(#metal)',stroke:'rgba(0,0,0,.3)','stroke-width':.6,'stroke-linejoin':'round'},p);
+sp.marks.forEach(([u,v,du,dv])=>el('line',{x1:x+u*h,y1:y+v*h,x2:x+(u+du)*h,y2:y+(v+dv)*h,stroke:'#b09a6a','stroke-width':.8,'stroke-linecap':'round',opacity:.7},p));
+el('circle',{cx:x,cy:y,r:h*1.7,fill:'url(#shade)'},p);
+el('polygon',{points:P(sp.hole),fill:'url(#holeg)'},p)}
+else{const go=()=>{clicked[s.idx]=makeSplat(s);render(s.idx)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+});
+const n=Object.keys(clicked).length;$('count').textContent=n+' of '+N+' marked';
+$('sw').innerHTML=pal.map(c=>`<i style="background:#${c}"></i>`).join('');
+}
+Object.keys(PAL).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});
+sel.value='Sunset and sand';txt.value=DEFAULTS.join('\n');
+sel.onchange=txt.oninput=ctr.oninput=()=>render();
+$('reset').onclick=()=>{for(const k in clicked)delete clicked[k];render()};
+render();
+</script>
+</body>
+</html>

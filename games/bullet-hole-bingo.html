@@ -42,6 +42,7 @@ select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-vis
 @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
 @media (prefers-reduced-motion:reduce){.sp.new,.wob{animation:none}}
+footer {font-family: "Roboto Flex", sans-serif; font-size: 1rem; margin-top: 150px; padding: 2em;}
 </style>
 </head>
 <body>
@@ -128,5 +129,6 @@ sel.onchange=txt.oninput=ctr.oninput=()=>render();
 $('reset').onclick=()=>{for(const k in clicked)delete clicked[k];render()};
 render();
 </script>
+   <footer><script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="amyewinter" data-description="Support me on Buy me a coffee!" data-message="Thanks for your support!" data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script></footer>
 </body>
 </html>

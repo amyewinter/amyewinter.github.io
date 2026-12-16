@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Splat Bingo Card</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500&display=swap">
+<style>
+:root{--bg:#eef0f3;--panel:#fff;--ink:#1c2230;--mute:#5b6475;--line:#c9ced8;--accent:#1c2230;--on-accent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--panel:#1d222b;--ink:#eceff4;--mute:#a1a9b8;--line:#3a4252;--accent:#eceff4;--on-accent:#14171c}}
+:root[data-theme="dark"]{--bg:#14171c;--panel:#1d222b;--ink:#eceff4;--mute:#a1a9b8;--line:#3a4252;--accent:#eceff4;--on-accent:#14171c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Rubik,system-ui,sans-serif}
+header{max-width:1080px;margin:0 auto;padding:28px 20px 8px}
+h1{font:400 clamp(30px,6vw,52px)/1 "Bowlby One","Arial Black",system-ui,sans-serif;margin:0 0 8px;letter-spacing:.5px}
+header p{margin:0;color:var(--mute);max-width:60ch}
+.wrap{max-width:1080px;margin:0 auto;padding:12px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media (min-width:860px){.wrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
+#board{width:100%;max-width:620px;display:block;margin:0 auto}
+.status{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px;color:var(--mute);font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
+select,input,textarea,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{resize:vertical;line-height:1.4}
+button{width:auto;cursor:pointer;background:var(--accent);color:var(--on-accent);border-color:var(--accent);padding:8px 16px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+select:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sw{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:8px}.sw i{flex:1}
+.hint{font-size:13px;color:var(--mute);margin:5px 0 0}
+.sec{cursor:pointer;outline:none}
+.sec:hover .face{filter:brightness(1.1)}
+.sec:focus-visible .face{stroke:var(--ink)}
+.sec.done{cursor:default}
+.sec.done .face{fill-opacity:.38}
+.sec.done .lab{opacity:.4}
+.lab{font-family:Rubik,system-ui,sans-serif;font-weight:500;pointer-events:none}
+.hd{font-family:"Bowlby One","Arial Black",sans-serif;pointer-events:none}
+.sp{transform-box:fill-box;transform-origin:center}
+.sp.new{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.wob{font-family:"Bowlby One","Arial Black",sans-serif;transform-box:fill-box;transform-origin:center;animation:wob .6s ease-in-out infinite}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes wob{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){.sp.new,.wob{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Splat Bingo</h1>
+<p>Click a square to splat it. Each square can be marked once. Change the colors and phrases any time; your splats stay put.</p>
+</header>
+<main class="wrap">
+<div>
+<svg id="board" viewBox="0 0 508 584" role="group" aria-label="Bingo card"></svg>
+<div class="status"><span id="count" aria-live="polite"></span><button class="ghost" id="reset" type="button">Clear splats</button></div>
+</div>
+<aside class="panel">
+<div><label for="pal">Color scheme</label><select id="pal"></select><div class="sw" id="sw" aria-hidden="true"></div></div>
+<div><label for="ctr">Center space</label><input id="ctr" maxlength="24" value="FREE"></div>
+<div><label for="txt">Square phrases (one per line)</label><textarea id="txt" rows="16"></textarea>
+<p class="hint">Lines fill the card left to right, top to bottom, skipping the center. Twenty-four squares in all.</p></div>
+</aside>
+</main>
+<script>
+const PAL={
+'Ocean blues':'03045e 023e8a 0077b6 0096c7 00b4d8 48cae4 90e0ef ade8f4 caf0f8',
+'Sunset and sand':'003049 d62828 f77f00 fcbf49 eae2b7',
+'Midnight slate':'0d1321 1d2d44 3e5c76 748cab f0ebd8',
+'Pastel candy':'cdb4db ffc8dd ffafcc bde0fe a2d2ff',
+'Royal violets':'10002b 240046 3c096c 5a189a 7b2cbf 9d4edd c77dff e0aaff',
+'Forest to lagoon':'d9ed92 b5e48c 99d98c 76c893 52b69a 34a0a4 168aad 1a759f 1e6091 184e77',
+'Ember fire':'03071e 370617 6a040f 9d0208 d00000 dc2f02 e85d04 f48c06 faa307 ffba08',
+'Tropical pop':'ffbc42 d81159 8f2d56 218380 73d2de'};
+const DEFAULTS=["Says circle back","Camera is off","You’re on mute","Late joiner","Dog barks","Screen share fail","Talks over someone","Can you hear me?","Spills coffee","Echo feedback","Surprise cat","Wrong slide","Eats on camera","Ends early","Unmutes to cough","Background noise","Frozen screen","Asks to repeat","Glitchy background","You’re breaking up","Shares wrong tab","Kid walks in","Quick question","Typing in silence"];
+const NS='http://www.w3.org/2000/svg',N=30,STEP=7,CELL=92,PITCH=100,X0=4,Y0=88,LET='BINGO';
+const $=id=>document.getElementById(id);
+const svg=$('board'),sel=$('pal'),txt=$('txt'),ctr=$('ctr');
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const lum=h=>{const c=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ink=h=>{const L=lum(h);return (L+.05)/.05>1.05/(L+.05)?'#111':'#fff'};
+function ramp(p,n){return Array.from({length:n},(_,i)=>{const t=i/(n-1)*(p.length-1),a=Math.floor(t),b=Math.min(a+1,p.length-1),f=t-a,A=hx('#'+p[a]),B=hx('#'+p[b]);return '#'+A.map((v,j)=>Math.round(v+(B[j]-v)*f).toString(16).padStart(2,'0')).join('')})}
+function wrap(t,m){const o=[];let l='';t.split(' ').forEach(w=>{if(l&&(l+' '+w).length>m){o.push(l);l=w}else l=l?l+' '+w:w});if(l)o.push(l);return o}
+const cells=[];
+for(let g=0;g<25;g++){const c=g%5,r=Math.floor(g/5);cells.push({g,x:X0+c*PITCH,y:Y0+r*PITCH,center:g===12,p:g<12?g:g-1})}
+const clicked={};
+function makeSplat(){const r=Math.random,R=CELL*.34;
+return {R:R*(.95+r()*.15),blobs:Array.from({length:10},()=>[r()*6.283,R*(.95+r()*.8),R*(.1+r()*.16)]),drips:Array.from({length:3},()=>[r()*6.283,R*(.7+r()*.3),R*(.3+r()*.3)])}}
+function render(newG){
+const pal=PAL[sel.value].split(' '),cols=ramp(pal,N);
+const ph=txt.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!ph.length)ph.push('Edit me');
+svg.innerHTML='';const defs=el('defs',{},svg);
+cells.forEach(s=>{const cp=el('clipPath',{id:'c'+s.g},defs);el('rect',{x:s.x,y:s.y,width:CELL,height:CELL,rx:8},cp)});
+LET.split('').forEach((ch,i)=>{const col=cols[(25+i)*STEP%N],x=X0+i*PITCH;
+el('rect',{x,y:4,width:CELL,height:74,rx:8,fill:col},svg);
+const t=el('text',{class:'hd',x:x+CELL/2,y:56,'text-anchor':'middle','font-size':46,fill:ink(col)},svg);t.textContent=ch});
+cells.forEach(s=>{
+const col=cols[(s.g*STEP)%N],tc=ink(col),done=!!clicked[s.g];
+const label=s.center?(ctr.value.trim()||'FREE'):ph[s.p%ph.length];
+const g=el('g',{class:'sec'+(done?' done':''),role:'button','aria-label':label+(done?' (marked)':'')},svg);
+if(done)g.setAttribute('aria-disabled','true');else g.setAttribute('tabindex','0');
+const face=el('rect',{class:'face',x:s.x,y:s.y,width:CELL,height:CELL,rx:8,fill:col,'stroke-width':3},g);face.style.stroke='var(--bg)';
+const L=wrap(label,s.center?9:10),lg=Math.max(...L.map(l=>l.length));
+const fs=Math.max(9,Math.min(s.center?16:15,78/(lg*.58),70/(L.length*1.2))),cx=s.x+CELL/2,cy=s.y+CELL/2;
+const t=el('text',{class:'lab',x:cx,y:cy-(L.length-1)*fs*.6+fs*.35,'text-anchor':'middle',fill:tc,'font-size':fs},g);
+L.forEach((l,j)=>{const ts=el('tspan',{x:cx,dy:j?fs*1.2:0},t);ts.textContent=l});
+if(done){const sp=clicked[s.g],sc=cols.reduce((m,c)=>Math.abs(lum(c)-lum(col))>Math.abs(lum(m)-lum(col))?c:m,cols[0]);
+const cg=el('g',{'clip-path':`url(#c${s.g})`,'pointer-events':'none'},g),p=el('g',{class:'sp'+(newG===s.g?' new':'')},cg);
+el('circle',{cx,cy,r:sp.R,fill:sc},p);
+sp.blobs.forEach(([a,d,r])=>el('circle',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d,r,fill:sc},p));
+sp.drips.forEach(([a,d,l])=>el('ellipse',{cx:cx+Math.cos(a)*d,cy:cy+Math.sin(a)*d+l*.7,rx:sp.R*.1,ry:l,fill:sc},p));
+const bt=el('text',{class:'wob',x:cx,y:cy+7,'text-anchor':'middle',fill:ink(sc),'font-size':20},p);bt.textContent='BINGO'}
+else{const go=()=>{clicked[s.g]=makeSplat();render(s.g)};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+});
+$('count').textContent=Object.keys(clicked).length+' of 25 marked';
+$('sw').innerHTML=pal.map(c=>`<i style="background:#${c}"></i>`).join('');
+}
+Object.keys(PAL).forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});
+sel.value='Sunset and sand';txt.value=DEFAULTS.join('\n');
+sel.onchange=txt.oninput=ctr.oninput=()=>render();
+$('reset').onclick=()=>{for(const k in clicked)delete clicked[k];render()};
+render();
+</script>
+</body>
+</html>

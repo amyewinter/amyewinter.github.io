@@ -64,13 +64,15 @@
         color: #33658a;        
       }
 
-      section {
+      #intro, section {
         margin-bottom: 20px;
       }
 
-      #intro {
-        margin-bottom: 20px;
-      }
+#intro .grid {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	
+}
 
       #intro h1 {
         margin-bottom: 20px;

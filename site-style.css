@@ -114,8 +114,10 @@
         text-wrap: balance;
       }
 
-h1, h3 {
-	        font-family: "Montserrat Alternates", sans-serif;
+h1, h2, h3 {
+	        font-family: "PT Serif", serif;
+  font-weight: 700;
+  font-style: normal;
 }
 
 

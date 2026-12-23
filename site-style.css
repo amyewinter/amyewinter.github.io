@@ -53,16 +53,14 @@
       main {
        font-size: 1.2rem;
        font-family: "Roboto Flex", sans-serif;
-       margin: 2%;
+		  max-width: 800px;
+		  margin: 0 auto;
       }
 
 #content {
-	max-width: 750px;
+	max-width: 800px;
 }
 
-      header {
-        color: #33658a;        
-      }
 
       #intro, section {
         margin-bottom: 20px;
@@ -110,17 +108,17 @@
       }
 
 h1, h2, h3 {
-	        font-family: "PT Serif", serif;
+  font-family: "PT Serif", serif;
   font-weight: 700;
   font-style: normal;
+  margin-bottom: 20px;
 }
-
 
       p,
       li,
       figcaption {
         text-wrap: pretty;
-        max-wid: 80ch;
+        max-width: 80ch;
       }
 
       p,
@@ -132,14 +130,27 @@ h1, h2, h3 {
         list-style-type: square; 
         padding-top: 10px; }
 
-      #skills {
-        columns: 2;
-      }
+	 ul li {
+		 padding-bottom: 5px;
+	 }
+
+		a {
+			text-decoration: none;
+			color: #33658a;
+			font-weight: 700;
+		}
+
+		a:hover {
+			text-decoration: underline;
+		}
+
+		.sm-icons img {
+			width: 20px;
+			padding-top: 10px;
+			display: inline;
+		}
 
       footer {
-       /* color: white;
-        background-color: #003366;
-        background-image: url("images/forest-sky-3000x2000.jpg");*/
         font-family: "Roboto Flex", sans-serif;
 		  font-size: 1rem;
         margin-top: 150px;
@@ -154,6 +165,10 @@ details summary > * {
   display: inline;
 }
 
+		figure img {
+			padding-bottom: 10px;
+			width: 80%;
+		}
 
         figcaption {
             font-style: italic;
